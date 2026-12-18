@@ -83,6 +83,136 @@
   line-height: 1.2;
   flex-shrink: 0;
 }
+
+/* SOFTWARE AND TOOLS */
+
+.skills-section {
+  padding: 45px 0 55px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.skills-heading {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #927755;
+  margin: 0 0 35px;
+}
+
+.skills-marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+}
+
+.skills-marquee.is-ready .skills-track {
+  animation: skills-scroll 65s linear infinite;
+}
+
+.skills-group {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  padding-right: 45px;
+  flex-shrink: 0;
+}
+
+.skill-item {
+  width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.skill-item span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.skill-item:hover img {
+  transform: translateY(-4px);
+}
+
+.skills-marquee:hover .skills-track,
+.skills-marquee:focus-within .skills-track {
+  animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-section {
+    padding: 35px 0;
+  }
+
+  .skills-group {
+    gap: 25px;
+    padding-right: 25px;
+  }
+
+  .skill-item {
+    width: 105px;
+  }
+
+  .skill-item img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .skill-item span {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .skills-marquee.is-ready .skills-track {
+    animation: none;
+  }
+
+  .skills-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -97,6 +227,96 @@
       <div class="work-stack"><div class="work-image reveal delay-1"><img src="assets/calculations.png" alt="Engineering calculations with a calculator" loading="lazy"><span class="image-index">02</span></div><div class="work-image reveal delay-2"><img src="assets/coding.png" alt="Programming code on a screen" loading="lazy"><span class="image-index">03</span></div></div>
       <div class="work-description reveal delay-3"><h2 id="work-title">Featured<br>Work</h2><ol><li><span>01</span><strong>Engineering & BOM</strong>Preparing bills of materials for large-scale pipe support fabrication projects.</li><li><span>02</span><strong>Technical Calculations</strong>Verifying dimensions and resolving missing technical data.</li><li><span>03</span><strong>Applications & Automation</strong>Creating practical tools and standalone applications to simplify engineering work.</li></ol></div>
     </div></section>
+
+<section class="skills-section reveal" id="skills">
+
+  <h2 class="skills-heading">Software &amp; Tools</h2>
+
+  <div class="skills-marquee">
+    <div class="skills-track">
+      <div class="skills-group">
+
+        <div class="skill-item">
+          <img src="assets/skills/powerbi.png" alt="">
+          <span>Power BI Desktop</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/autocad.png" alt="">
+          <span>AutoCAD</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/autoplant.png" alt="">
+          <span>AutoPLANT 3D</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/aveva.png" alt="">
+          <span>AVEVA E3D</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/bricscad.png" alt="">
+          <span>BricsCAD</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/vscode.png" alt="">
+          <span>VS Code</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/androidstudio.png" alt="">
+          <span>Android Studio</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/github.png" alt="">
+          <span>GitHub</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/excel.png" alt="">
+          <span>Microsoft Excel</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/office.png" alt="">
+          <span>Microsoft Office</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/premierepro.png" alt="">
+          <span>Premiere Pro</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/capcut.png" alt="">
+          <span>CapCut</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/canva.png" alt="">
+          <span>Canva</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/googledrive.png" alt="">
+          <span>Google Drive</span>
+        </div>
+
+        <div class="skill-item">
+          <img src="assets/skills/onedrive.png" alt="">
+          <span>OneDrive</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
     <section class="video-section" id="video" aria-labelledby="video-title"><div class="video-heading reveal"><div><p class="section-kicker">Behind the work</p><h2 id="video-title">See it in<br>action.</h2></div><p>A closer look at my work, ideas, and creative approach to engineering.</p></div>
       <div class="video-pair">
         <figure class="video-card reveal delay-1">
@@ -132,7 +352,7 @@
           <h2 id="contact-title">Say<br>hello<span style="color:var(--accent)">.</span></h2>
           <p>Have a project, opportunity, or idea in mind? I'd love to hear from you.</p>
           <div class="contact-details">
-            <div class="contact-detail"><span>Email</span><a href="mailto:philippines.sma@gmail.com">philippines.sma@gmail.com</a></div>
+            <div class="contact-detail"><span>Email</span><a href="mailto:sheilamaeapusen@outlook.com">sheilamaeapusen@outlook.com</a></div>
             <div class="contact-detail"><span>Saudi Arabia</span><a href="tel:+966577912198">+966 57 791 2198</a></div>
             <div class="contact-detail"><span>Philippines</span><a href="tel:+639055616987">+63 905 561 6987</a></div>
           </div>
@@ -206,6 +426,19 @@ data.set("access_key", "805949e8-1ff9-4b49-9d7d-72f767e46b08");
         button.textContent = "SEND MESSAGE ↗";
     }
 });
+// SOFTWARE LOGOS — SEAMLESS INFINITE LOOP
+
+const skillsMarquee = document.querySelector('.skills-marquee');
+const skillsTrack = document.querySelector('.skills-track');
+const skillsGroup = document.querySelector('.skills-group');
+
+if (skillsMarquee && skillsTrack && skillsGroup) {
+    const duplicate = skillsGroup.cloneNode(true);
+    duplicate.setAttribute('aria-hidden', 'true');
+
+    skillsTrack.appendChild(duplicate);
+    skillsMarquee.classList.add('is-ready');
+}
 
   </script>
 </body>
